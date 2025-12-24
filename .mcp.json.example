@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gemini-nanobanana-mcp": {
+      "command": "npx",
+      "args": ["-y", "gemini-nanobanana-mcp@latest"],
+      "env": {
+        "GEMINI_API_KEY": "YOUR_GEMINI_API_KEY_HERE"
+      }
+    }
+  }
+}

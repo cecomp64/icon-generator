@@ -13,7 +13,9 @@ This skill uses the nano banana MCP server to generate emoji and icon images wit
 - **Aspect Ratio**: Square (1:1)
 - **Default Size**: 500x500 pixels (overridable)
 - **Background**: Solid white (not transparent)
+- **Style**: Single, outlined shape (NOT a boxed-in scene)
 - **Outline**: Black outline around the emoji/icon
+- **Edges**: Clean edges with no color gradients bleeding outside the outline (for easy background removal)
 - **Shadow**: None
 - **Format**: PNG
 
@@ -27,7 +29,9 @@ When the user requests an icon or emoji generation:
    - "square aspect ratio"
    - "500x500 pixels" (or custom size if specified by user)
    - "solid white background" (NOT transparent)
+   - "single outlined shape" - NOT a boxed-in scene or multiple objects
    - "black outline around the emoji/icon"
+   - "clean edges with no color gradients bleeding outside the outline" - important for easy background removal
    - "fill the entire canvas" - the icon should be large and take up the full space
    - "no shadow"
    - "clean, simple icon style"
@@ -95,7 +99,7 @@ User: /icon-generator a lightning bolt
 Assistant:
 - Checks for nano banana MCP server
 - Creates output directory if needed
-- Generates prompt: "lightning bolt icon, square aspect ratio, 500x500 pixels, solid white background, black outline, fill the entire canvas, no shadow, clean simple icon style"
+- Generates prompt: "lightning bolt icon, square aspect ratio, 500x500 pixels, solid white background, single outlined shape, black outline, clean edges with no color gradients bleeding outside the outline, fill the entire canvas, no shadow, clean simple icon style"
 - Calls MCP tool with size 500x500, format PNG
 - Decodes response and saves to output/lightning-bolt.png
 - Reports: "Generated lightning bolt icon saved to output/lightning-bolt.png (500x500 pixels)"
@@ -107,7 +111,7 @@ User: /icon-generator --size 1024x1024 a smiling sun
 Assistant:
 - Parses size override: 1024x1024
 - Creates output directory if needed
-- Generates prompt: "smiling sun icon, square aspect ratio, 1024x1024 pixels, solid white background, black outline, fill the entire canvas, no shadow, clean simple icon style"
+- Generates prompt: "smiling sun icon, square aspect ratio, 1024x1024 pixels, solid white background, single outlined shape, black outline, clean edges with no color gradients bleeding outside the outline, fill the entire canvas, no shadow, clean simple icon style"
 - Calls MCP tool with size 1024x1024, format PNG
 - Saves to output/smiling-sun.png
 - Reports: "Generated smiling sun icon saved to output/smiling-sun.png (1024x1024 pixels)"
